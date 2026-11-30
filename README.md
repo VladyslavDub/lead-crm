@@ -236,6 +236,12 @@ The login page also has one-click buttons for both roles.
 
 ## Known limitations and next steps
 
+## Author
+
+Vladyslav Dub
+
+© 2026 Vladyslav Dub. All rights reserved. The code is published for portfolio review; please contact the author before reusing it.
+
 - Notifications go by email only. Slack would be one more rule action.
 - Pipeline stages and rules are edited in the Django admin (`/django-admin/`); the app only switches rules on and off.
 - The pipeline board shows the 50 most recently updated leads per stage. The full list is one click away.
