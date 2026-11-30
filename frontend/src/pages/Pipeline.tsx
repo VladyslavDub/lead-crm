@@ -100,8 +100,8 @@ export default function Pipeline() {
                         {lead.name}
                       </Link>
                       <p className="truncate text-sm text-muted">{lead.company || lead.email || lead.phone}</p>
-                      <div className="mt-2 flex items-center justify-between gap-2 text-xs">
-                        <span className="truncate text-faint">{lead.owner_name ?? 'Unassigned'}</span>
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
+                        <span className="text-faint">{lead.owner_name ?? 'Unassigned'}</span>
                         {lead.next_contact_at && !col.stage.is_won && !col.stage.is_lost && (
                           <NextContact iso={lead.next_contact_at} />
                         )}
