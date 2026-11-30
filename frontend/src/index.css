@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, sans-serif;
+
+  /* Paper and ink */
+  --color-paper: #eef1ec;
+  --color-sheet: #f8faf7;
+  --color-line: #d5dcd5;
+  --color-line-strong: #b9c4bb;
+  --color-ink: #1f2a27;
+  --color-muted: #5d6b66;
+  --color-faint: #8b9792;
+
+  /* Spruce: brand, primary actions, won */
+  --color-spruce: #16352e;
+  --color-spruce-600: #24574b;
+  --color-spruce-100: #dbe7e1;
+
+  /* Marigold: needs attention today */
+  --color-marigold: #e3a030;
+  --color-marigold-100: #f8e7c6;
+  --color-marigold-700: #8a5a0c;
+
+  /* Brick: lost, errors */
+  --color-brick: #b4553f;
+  --color-brick-100: #f3dcd5;
+
+  /* Stage ramp, from first contact to closed */
+  --color-stage-new: #9aa9a3;
+  --color-stage-contacted: #6f8f84;
+  --color-stage-qualified: #3f7466;
+  --color-stage-won: #16352e;
+  --color-stage-lost: #b4553f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-paper);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-quiet,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-spruce text-sheet hover:bg-spruce-600;
+  }
+  .btn-quiet {
+    @apply border border-line-strong bg-sheet text-ink hover:border-spruce-600;
+  }
+  .btn-danger {
+    @apply border border-brick/40 bg-sheet text-brick hover:bg-brick-100;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line-strong bg-sheet px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-spruce-600 focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-muted;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-sheet;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
