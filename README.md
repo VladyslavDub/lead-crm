@@ -12,9 +12,14 @@ Leads get lost across email, forms, spreadsheets and messengers. Nobody has the 
 
 ## Live demo
 
-The live demo link will be added here after deployment. Until then, run it locally with Docker (see below).
+**https://lead-crm-4ebb.onrender.com**
 
-Demo data is fictional: made-up names, `@example.com` emails and `555` phone numbers.
+On the login page, pick **Sales manager** or **Admin** to sign in to a demo account in one click.
+
+- The demo runs on a free plan and sleeps when idle, so the first visit can take 30–60 seconds.
+- Demo data is restored on every start, so feel free to move deals, add notes or import a CSV.
+- To see the webhook in action, open **Integrations** and use the "Try it" buttons: new submission, the same person again, and the same request resent.
+- Demo data is fictional: made-up names, `@example.com` emails and `555` phone numbers.
 
 ## Features
 
