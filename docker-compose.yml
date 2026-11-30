@@ -1,0 +1,63 @@
+# Local run of the production setup: PostgreSQL + Redis + web + Celery worker.
+#   docker compose up --build                    -> http://localhost:8000
+#   docker compose run --rm web pytest -q
+# Values below are for local use only; real secrets go into the hosting dashboard.
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://leadcrm:leadcrm@db:5432/leadcrm
+  REDIS_URL: redis://redis:6379/0
+  SECRET_KEY: ${SECRET_KEY:-local-docker-only-secret-key}
+  WEBHOOK_SECRET: ${WEBHOOK_SECRET:-local-docker-webhook-secret}
+  DEBUG: "False"
+  ALLOWED_HOSTS: localhost,127.0.0.1
+  CSRF_TRUSTED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+  # Plain HTTP locally; HTTPS redirect and secure cookies stay on in production.
+  SECURE_SSL_REDIRECT: "False"
+  DEMO_MODE: ${DEMO_MODE:-true}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: leadcrm
+      POSTGRES_USER: leadcrm
+      POSTGRES_PASSWORD: leadcrm
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leadcrm -d leadcrm"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["celery", "-A", "config", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *app-env
+    depends_on:
+      web:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

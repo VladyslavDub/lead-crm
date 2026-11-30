@@ -106,7 +106,8 @@ class SampleWebhookView(APIView):
             }
             key = str(uuid.uuid4())
 
-        body = json.dumps(payload, separators=(",", ":")).encode()
+        # Stable key order: PostgreSQL jsonb does not keep it, and "replay" must send identical bytes.
+        body = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode()
         timestamp = str(int(time.time()))
         headers = {
             TIMESTAMP_HEADER: timestamp,
