@@ -183,7 +183,9 @@ def test_dashboard_totals(api, stage):
     Lead.objects.filter(pk=won.pk).update(stage=stage("won"))
     Lead.objects.filter(pk=lost.pk).update(stage=stage("lost"))
 
-    totals = api.get("/api/dashboard/").data["totals"]
+    data = api.get("/api/dashboard/").data
+    assert [s["slug"] for s in data["by_stage"]] == ["new", "contacted", "qualified", "won", "lost"]
+    totals = data["totals"]
     assert totals["all"] == 3
     assert totals["won"] == 1
     assert totals["conversion_rate"] == 50

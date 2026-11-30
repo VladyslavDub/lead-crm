@@ -3,7 +3,9 @@ import { AuthProvider, useAuth } from './auth/AuthContext'
 import Layout from './components/Layout'
 import { Spinner } from './components/ui'
 import { MetaProvider } from './lib/MetaContext'
+import Automations from './pages/Automations'
 import Import from './pages/Import'
+import Integrations from './pages/Integrations'
 import LeadDetail from './pages/LeadDetail'
 import Leads from './pages/Leads'
 import Login from './pages/Login'
@@ -33,6 +35,8 @@ export default function App() {
             <Route path="leads/:id" element={<LeadDetail />} />
             <Route path="pipeline" element={<Pipeline />} />
             <Route path="import" element={<Import />} />
+            <Route path="automations" element={<Automations />} />
+            <Route path="integrations" element={<Integrations />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

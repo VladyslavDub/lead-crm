@@ -173,7 +173,9 @@ class DashboardView(APIView):
         won = Lead.objects.filter(stage__is_won=True).count()
         lost = Lead.objects.filter(stage__is_lost=True).count()
         by_stage = (
-            PipelineStage.objects.annotate(count=Count("leads")).values("slug", "name", "count", "order")
+            PipelineStage.objects.annotate(count=Count("leads"))
+            .order_by("order", "id")
+            .values("slug", "name", "count", "order")
         )
         by_source = (
             LeadSource.objects.annotate(count=Count("leads"))

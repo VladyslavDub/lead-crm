@@ -19,7 +19,12 @@ export default function LeadDetail() {
   const [error, setError] = useState<string | null>(null)
 
   if (lead.loading && !lead.data) return <Spinner />
-  if (lead.error || !lead.data) return <ErrorNote>{lead.error ?? 'Lead not found.'}</ErrorNote>
+  if (lead.error || !lead.data)
+    return (
+      <ErrorNote>
+        This lead does not exist or was deleted. <Link to="/leads" className="underline">Back to all leads</Link>
+      </ErrorNote>
+    )
   const data = lead.data
 
   async function save(changes: Partial<Lead>) {
